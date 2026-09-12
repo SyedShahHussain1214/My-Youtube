@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d12">
+  <title>Vyzora | Watch something worth your time</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#home" aria-label="Vyzora home"><span class="brand-mark">v</span><span>Vyzora</span></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-item active" href="#home" data-view="home"><span class="nav-icon">⌂</span>Home</a>
+        <a class="nav-item" href="#explore" data-view="explore"><span class="nav-icon">✦</span>Explore</a>
+        <a class="nav-item" href="#following" data-view="following"><span class="nav-icon">◉</span>Following</a>
+        <a class="nav-item" href="#library" data-view="library"><span class="nav-icon">▣</span>Library</a>
+      </nav>
+      <div class="sidebar-rule"></div>
+      <p class="nav-label">Your space</p>
+      <button class="nav-item nav-button" id="openUpload"><span class="nav-icon">＋</span>Upload video</button>
+      <button class="nav-item nav-button" id="openChannel"><span class="nav-icon">◎</span>Create channel</button>
+      <div class="sidebar-bottom">
+        <div class="mini-profile"><span class="avatar" id="sidebarAvatar">G</span><span><strong id="sidebarName">Guest mode</strong><small id="sidebarStatus">Sign in to upload</small></span></div>
+        <button class="text-button" id="signOut" hidden>Sign out</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="menuButton" aria-label="Open menu">☰</button>
+        <div class="mobile-brand"><span class="brand-mark">v</span>Vyzora</div>
+        <form class="search" id="searchForm"><span>⌕</span><input id="searchInput" type="search" placeholder="Search videos, channels, ideas" autocomplete="off"><kbd>/</kbd></form>
+        <div class="top-actions"><button class="icon-button" id="themeButton" aria-label="Toggle theme">☼</button><button class="profile-button" id="openAuth"><span class="avatar" id="topAvatar">G</span><span id="topName">Sign in</span></button></div>
+      </header>
+
+      <section class="content-wrap">
+        <div class="hero">
+          <div class="hero-copy"><p class="eyebrow">THE DAILY WATCH</p><h1>Ideas worth<br><em>passing on.</em></h1><p class="hero-text">A calmer place for curious videos, independent creators, and the rabbit holes you actually want to fall into.</p><button class="primary-button" id="heroExplore">Explore the feed <span>→</span></button></div>
+          <div class="hero-art"><div class="hero-art-label">NOW PLAYING</div><div class="hero-play">▶</div><div class="hero-art-footer"><span>Signals in the noise</span><small>12:48</small></div></div>
+        </div>
+
+        <section class="section-block" id="feedSection">
+          <div class="section-heading"><div><p class="eyebrow">FRESH FROM THE COMMUNITY</p><h2 id="feedTitle">For you</h2></div><div class="section-controls"><button class="filter-button active" data-category="All">All</button><button class="filter-button" data-category="Design">Design</button><button class="filter-button" data-category="Technology">Tech</button><button class="filter-button" data-category="Education">Learn</button></div></div>
+          <div class="video-grid" id="videoGrid"><div class="loading-state">Loading your feed<span class="loading-dots">...</span></div></div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="authModal"><div class="modal auth-modal"><button class="modal-close" data-close="authModal">×</button><p class="eyebrow">WELCOME BACK</p><h2 id="authTitle">Join the flow</h2><p class="modal-lede">Create an account to publish your own perspective.</p><form id="authForm"><label>Username<input name="username" required minlength="3" placeholder="your name"></label><label>Password<input name="password" required minlength="6" type="password" placeholder="at least 6 characters"></label><button class="primary-button full" type="submit" id="authSubmit">Create account <span>→</span></button></form><p class="form-message" id="authMessage"></p><button class="switch-auth" id="switchAuth">Already have an account? Sign in</button></div></div>
+
+  <div class="modal-backdrop" id="uploadModal"><div class="modal upload-modal"><button class="modal-close" data-close="uploadModal">×</button><p class="eyebrow">PUBLISH A NEW STORY</p><h2>Put something<br><em>into the world.</em></h2><form id="uploadForm" class="upload-form"><label>Title<input name="title" required placeholder="What is this video about?"></label><div class="form-row"><label>Category<select name="category"><option>Technology</option><option>Design</option><option>Education</option><option>Culture</option><option>Music</option></select></label><label>Video file<input name="file" type="file" accept="video/*" required></label></div><label>Description<textarea name="description" rows="3" placeholder="Give viewers a little context..."></textarea></label><button class="primary-button full" type="submit">Upload video <span>→</span></button><p class="form-message" id="uploadMessage"></p></form></div></div>
+
+  <div class="modal-backdrop" id="channelModal"><div class="modal"><button class="modal-close" data-close="channelModal">×</button><p class="eyebrow">YOUR CREATOR SPACE</p><h2>Start a channel</h2><form id="channelForm"><label>Channel name<input name="name" required placeholder="A name people remember"></label><label>About your channel<textarea name="description" rows="3" placeholder="What will you make?"></textarea></label><button class="primary-button full" type="submit">Create channel <span>→</span></button><p class="form-message" id="channelMessage"></p></form></div></div>
+
+  <div class="toast" id="toast"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

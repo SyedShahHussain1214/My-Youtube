@@ -1,6 +1,6 @@
 package com.ourgallery.adpcsshah.model;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 
 @Entity
 @Table(name = "users")
@@ -15,7 +15,6 @@ public class User {
     @Column(nullable = false)
     private String password;
 
-    // Getters and setters
     public Long getId() {
         return id;
     }
